@@ -239,7 +239,7 @@ class PublicKeyUpdateView(View):
             return JsonResponse({"error": "Key not found"}, status=404)
 
         data = json.loads(request.body)
-        server_ids = data.get("server_ids", [])
+        server_ids = data.get("server_ids")
         deploy_to_all = data.get("deploy_to_all", key.deploy_to_all)
 
         from core.models import Server
@@ -248,7 +248,8 @@ class PublicKeyUpdateView(View):
             key.servers.clear()
         else:
             key.deploy_to_all = False
-            if server_ids:
+            # An empty list clears the assignments; an omitted field keeps them.
+            if server_ids is not None:
                 key.servers.set(Server.objects.filter(id__in=server_ids, organization=membership.organization))
 
         key.save()

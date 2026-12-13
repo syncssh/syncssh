@@ -14,6 +14,14 @@ import { toast } from "../../components/Toast";
 import { useConfirm } from "../../components/ConfirmDialog";
 import { KeyIcon } from "../../components/icons";
 
+function NoServersWarning() {
+  return (
+    <p role="alert" className="text-sm text-warn mt-3">
+      No servers selected — this key will not be deployed anywhere.
+    </p>
+  );
+}
+
 export function PubkeyListPage() {
   const { role } = useAuth();
   const isAdmin = role === "OWNER" || role === "ADMIN";
@@ -198,6 +206,7 @@ export function PubkeyListPage() {
                       </div>
                     )
                   )}
+                  {!form.deploy_to_all && pickable.length > 0 && form.server_ids.length === 0 && <NoServersWarning />}
                 </div>
               );
             })()}
@@ -270,6 +279,7 @@ export function PubkeyListPage() {
                             ))}
                           </div>
                         )}
+                        {!editForm.deploy_to_all && editForm.server_ids.length === 0 && <NoServersWarning />}
                       </div>
                     )}
                     <div className="flex gap-2">
