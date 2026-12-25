@@ -6,6 +6,15 @@ All notable changes to SyncSSH are documented in this file. The project follows
 
 ## [Unreleased]
 
+### Added
+
+- Warning in the public key forms when "specific servers" is selected without
+  any server.
+
+### Fixed
+
+- Deselecting all servers of a public key now removes its server assignments.
+
 ## [0.1.0] - 2026-08-02
 
 ### Added
